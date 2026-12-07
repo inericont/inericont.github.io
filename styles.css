@@ -358,30 +358,34 @@ body {
 .portrait {
   position: relative;
   justify-self: end;
-  width: min(100%, 420px);
+  width: min(100%, 400px);
+  align-self: end;
 }
 .portrait::before {
+  /* Soft pink glow behind the cutout — not a card or box */
   content: "";
   position: absolute;
-  inset: 12% -8% -8% 8%;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 120, 180, 0.35), transparent 65%);
-  filter: blur(28px);
+  inset: 10% 4% 18% 4%;
+  background: radial-gradient(circle at 50% 38%, rgba(255, 120, 180, 0.32), transparent 70%);
+  filter: blur(36px);
   z-index: 0;
   pointer-events: none;
   animation: glowPulse 9s ease-in-out infinite alternate;
 }
+.portrait picture,
 .portrait img {
   position: relative;
   z-index: 1;
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 100%;
-  background: linear-gradient(165deg, #ff78b4 0%, #e24e96 62%, #b8337a 100%);
-  border-radius: 28px;
-  border: 1px solid var(--pink-line);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  height: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.portrait img {
+  transition: transform 0.45s var(--ease);
 }
 
 /* ---------- SECTIONS ---------- */
@@ -732,9 +736,10 @@ a.job-org:hover { color: var(--white); }
     padding: 48px 0 56px;
   }
   .portrait {
-    justify-self: start;
-    width: min(100%, 360px);
+    justify-self: center;
+    width: min(72%, 320px);
     order: -1;
+    align-self: center;
   }
   .about-grid,
   .split,
@@ -847,7 +852,6 @@ html.js .gallery .shot.reveal:nth-child(5) { transition-delay: 280ms; }
   }
   .portrait:hover img {
     transform: translateY(-4px);
-    box-shadow: 0 36px 70px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 120, 180, 0.35);
   }
   .video-phone:hover {
     box-shadow:
@@ -916,7 +920,7 @@ html.js .gallery .shot.reveal:nth-child(5) { transition-delay: 280ms; }
   .hero h1 { font-size: 36pt; }
   .portrait { width: 58mm; }
   .portrait::before { display: none; }
-  .portrait img { border-radius: 14px; box-shadow: none; }
+  .portrait img { border-radius: 0; box-shadow: none; background: transparent; }
   .graph-wrap { max-width: 90mm; margin-top: 14px; }
   .actions { margin-bottom: 16px; }
   .btn {
