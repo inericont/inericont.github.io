@@ -56,7 +56,7 @@ document.documentElement.classList.add("js");
 
 
 (function () {
-  const nodes = document.querySelectorAll(".reveal, .collage");
+  const nodes = document.querySelectorAll(".reveal");
   if (!nodes.length) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) {
