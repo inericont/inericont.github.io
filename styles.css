@@ -223,8 +223,8 @@ body {
   position: relative;
   padding: 72px 0 80px;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 64px;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 36px;
   align-items: center;
 }
 .hero::after {
@@ -358,8 +358,9 @@ body {
 .portrait {
   position: relative;
   justify-self: end;
-  width: min(100%, 400px);
-  align-self: end;
+  width: 100%;
+  max-width: 640px;
+  align-self: center;
 }
 .portrait::before {
   /* Soft pink glow behind the cutout — not a card or box */
@@ -737,7 +738,8 @@ a.job-org:hover { color: var(--white); }
   }
   .portrait {
     justify-self: center;
-    width: min(72%, 320px);
+    width: 100%;
+    max-width: none;
     order: -1;
     align-self: center;
   }
@@ -1169,16 +1171,3 @@ html, body { overflow-x: hidden; }
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-/* Single transparent poster image on the site background */
-.sobre-poster {
-  margin: 10px 0 36px;
-  max-width: 1120px;
-}
-.sobre-poster img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-@media screen and (max-width: 760px) {
-  .sobre-poster { margin: 8px 0 28px; }
-}

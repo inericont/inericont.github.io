@@ -74,8 +74,14 @@
         </div>
         <div class="portrait hero-in" style="--d:.2s">
           <picture>
-            <source type="image/webp" srcset="assets/img/retrato.webp">
-            <img src="assets/img/retrato.png" width="921" height="1509" alt="Retrato en blanco y negro de Ineri Contreras, de brazos cruzados.">
+            <source media="(max-width: 900px)" type="image/webp" srcset="assets/img/sobre-mi-hero-mobile.webp">
+            <source media="(max-width: 900px)" type="image/png" srcset="assets/img/sobre-mi-hero-mobile.png">
+            <source type="image/webp" srcset="assets/img/sobre-mi-hero.webp">
+            <img
+              src="assets/img/sobre-mi-hero.png"
+              width="1400"
+              height="1527"
+              alt="Retrato en blanco y negro de Ineri Contreras, de brazos cruzados, con el título Sobre mí y anotaciones a mano sobre su trabajo, diseño y arte.">
           </picture>
         </div>
       </section>
@@ -84,19 +90,6 @@
         <p class="sec-label reveal">01 / Sobre mí</p>
 
         <h2 id="sobre-mi-titulo" class="sr-only">Sobre mí</h2>
-        <figure class="sobre-poster reveal">
-          <picture>
-            <source media="(max-width: 760px)" type="image/webp" srcset="assets/img/poster_A_mobile.webp">
-            <source media="(max-width: 760px)" type="image/png" srcset="assets/img/poster_A_mobile.png">
-            <source type="image/webp" srcset="assets/img/poster_A.webp">
-            <img
-              src="assets/img/poster_A.png"
-              width="1400"
-              height="931"
-              alt="Póster Sobre mí: el título SOBRE MÍ en tipografía rosa y anotaciones a mano sobre su trabajo en software, diseño y arte."
-              loading="lazy">
-          </picture>
-        </figure>
 
         <h2 class="tagline reveal">Desarrollo móvil, con detalle en el producto.</h2>
         <div class="about-grid">
