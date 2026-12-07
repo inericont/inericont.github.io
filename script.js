@@ -1,3 +1,5 @@
+document.documentElement.classList.add("js");
+
 (function () {
   const nav = document.getElementById("nav");
   const toggle = nav && nav.querySelector(".menu-toggle");
@@ -24,27 +26,52 @@
 })();
 
 (function () {
-  const video = document.getElementById("kraken-video");
-  const btn = document.getElementById("unmute-btn");
-  if (!video || !btn) return;
+  const bindPlayer = (video, btn) => {
+    if (!video || !btn) return;
 
-  const setSound = (on) => {
-    video.muted = !on;
-    btn.classList.toggle("is-on", on);
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-    btn.setAttribute("aria-label", on ? "Silenciar" : "Activar sonido");
+    const setSound = (on) => {
+      video.muted = !on;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? "Silenciar" : "Activar sonido");
+    };
+
+    btn.addEventListener("click", () => {
+      const on = video.muted;
+      setSound(on);
+      if (video.paused) video.play().catch(() => {});
+    });
+
+    const tryPlay = () => video.play().catch(() => {});
+    if (video.readyState >= 2) tryPlay();
+    else video.addEventListener("canplay", tryPlay, { once: true });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) tryPlay();
+    });
   };
 
-  btn.addEventListener("click", () => {
-    const on = video.muted;
-    setSound(on);
-    if (video.paused) video.play().catch(() => {});
-  });
+  bindPlayer(document.getElementById("kraken-video"), document.getElementById("unmute-btn"));
+  bindPlayer(document.getElementById("kraken-procesos-video"), document.getElementById("unmute-btn-procesos"));
+})();
 
-  const tryPlay = () => video.play().catch(() => {});
-  if (video.readyState >= 2) tryPlay();
-  else video.addEventListener("canplay", tryPlay, { once: true });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) tryPlay();
-  });
+
+(function () {
+  const nodes = document.querySelectorAll(".reveal");
+  if (!nodes.length) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    nodes.forEach((el) => el.classList.add("is-in"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
+  );
+  nodes.forEach((el) => io.observe(el));
 })();
