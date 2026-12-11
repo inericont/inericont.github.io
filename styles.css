@@ -1162,3 +1162,200 @@ html, body { overflow-x: hidden; }
   .project-links { flex-direction: column; align-items: flex-start; gap: 10px; }
   .project-links .btn { width: 216px; justify-content: flex-start; padding: 10px 18px; font-size: 12.5px; }
 }
+
+/* ==========================================================
+   v11 — animaciones
+   ========================================================== */
+
+/* 5. Barra de progreso de scroll */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--pink-deep), var(--pink) 60%, #ffb3d6);
+  box-shadow: 0 0 10px rgba(255, 120, 180, 0.55);
+  border-radius: 0 2px 2px 0;
+}
+
+/* 1a. Cifras de GitHub: ancho reservado para que no haya saltos al contar */
+.stat b[data-count] {
+  font-variant-numeric: tabular-nums;
+  min-width: 3ch;
+}
+
+/* 1b. Ola de la gráfica de contribuciones */
+.graph-stage { position: relative; }
+.graph-stage img { width: 100%; height: auto; }
+.graph-stage .graph-lit {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 2. Entrada y parallax del póster Sobre mí */
+.portrait { perspective: 1100px; }
+.portrait .tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease);
+  will-change: transform;
+}
+.portrait picture,
+.portrait img { transition: none; }
+
+/* 4. Destello diagonal en botones principales */
+.btn-solid {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-solid::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.55) 28%, rgba(226, 78, 150, 0.62) 55%, transparent 100%);
+  transform: translateX(-220%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+}
+.btn-solid > svg { position: relative; z-index: 2; }
+
+/* 6. Ícono de la barra de navegación */
+.mark {
+  transition: transform 0.4s var(--ease), filter 0.4s var(--ease);
+  transform-origin: 50% 60%;
+}
+.mark .spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.45s var(--ease), filter 0.45s var(--ease);
+}
+
+/* 6. Pulpo de KRAKEN */
+.project-head img.icon {
+  transition: transform 0.45s var(--ease), filter 0.45s var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 2. Entrada del póster: fundido + escala */
+  .portrait.hero-in {
+    animation-name: posterIn;
+    animation-duration: 1.05s;
+  }
+  @keyframes posterIn {
+    from { opacity: 0; transform: scale(0.94) translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* 1b. Ola izquierda → derecha */
+  .graph-stage img:not(.graph-lit) {
+    filter: brightness(0.42) saturate(0.55);
+  }
+  .graph-stage .graph-lit {
+    opacity: 0.95;
+    --wave: -12%;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(var(--wave) - 10%), transparent var(--wave));
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(var(--wave) - 10%), transparent var(--wave));
+    animation: graphWave 1.9s cubic-bezier(0.45, 0, 0.2, 1) 0.55s both;
+  }
+  @keyframes graphWave {
+    from { --wave: -12%; }
+    to { --wave: 112%; }
+  }
+
+  /* 3. Aparición escalonada de chips y viñetas */
+  html.js .stagger > li {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+    transition:
+      opacity 0.55s var(--ease),
+      transform 0.55s var(--ease),
+      border-color 0.25s var(--ease),
+      color 0.25s var(--ease),
+      background 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+    transition-delay: calc(var(--i, 0) * 60ms), calc(var(--i, 0) * 60ms), 0s, 0s, 0s, 0s;
+  }
+  html.js .features.stagger > li {
+    transform: translateY(10px);
+  }
+  html.js .stagger.is-in > li {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* 4. Barrido de luz al pasar el cursor */
+  .btn-solid:hover::after,
+  .btn-solid:focus-visible::after {
+    animation: btnSheen 0.9s cubic-bezier(0.4, 0, 0.3, 1) both;
+  }
+  @keyframes btnSheen {
+    0% { transform: translateX(-220%) skewX(-18deg); }
+    100% { transform: translateX(420%) skewX(-18deg); }
+  }
+}
+
+@property --wave {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 112%;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* 4. Chips del Stack */
+  .chips li:hover {
+    border-color: var(--pink);
+    box-shadow: 0 6px 18px rgba(255, 120, 180, 0.22), 0 0 0 3px rgba(255, 120, 180, 0.10);
+  }
+
+  /* 6. Ícono de navegación */
+  .brand:hover .mark {
+    transform: rotate(-7deg) scale(1.08);
+    filter: drop-shadow(0 0 6px rgba(255, 120, 180, 0.55));
+  }
+  .brand:hover .mark .spark {
+    transform: scale(1.35) rotate(20deg);
+    filter: drop-shadow(0 0 4px rgba(255, 170, 210, 0.95));
+  }
+
+  /* 6. Pulpo KRAKEN */
+  .project-head img.icon:hover {
+    animation: octopusFloat 1.6s ease-in-out infinite alternate;
+    filter:
+      drop-shadow(0 8px 16px rgba(140, 60, 200, 0.45))
+      drop-shadow(0 0 14px rgba(190, 110, 255, 0.55))
+      drop-shadow(0 0 22px rgba(255, 120, 180, 0.35));
+  }
+  @keyframes octopusFloat {
+    from { transform: translateY(0) scale(1.03) rotate(-2deg); }
+    to { transform: translateY(-5px) scale(1.06) rotate(2deg); }
+  }
+
+  /* El parallax sustituye el levantamiento anterior del póster */
+  .portrait:hover img { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graph-stage .graph-lit { opacity: 0; }
+  .scroll-progress span { transition: none !important; }
+}
+
+@media print {
+  .scroll-progress { display: none !important; }
+  .graph-stage .graph-lit { display: none !important; }
+  .graph-stage img { filter: none !important; }
+}

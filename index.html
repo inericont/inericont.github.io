@@ -18,13 +18,15 @@
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
 
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="brand" href="#inicio">
         <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
           <rect x="5" y="3" width="17.5" height="26" rx="4.2" stroke="#FF78B4" stroke-width="2"/>
           <path d="M11.2 12.8 8.6 16l2.6 3.2M16.4 12.8 19 16l-2.6 3.2M14.9 11.8l-2.2 8.4" stroke="#FF78B4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M26.4 2.6l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#FF78B4"/>
+          <path class="spark" d="M26.4 2.6l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#FF78B4"/>
         </svg>
         Ineri Contreras
       </a>
@@ -63,20 +65,33 @@
           </div>
           <div class="stats hero-in" style="--d:.4s">
             <div class="stat">
-              <b>956</b>
+              <b data-count="956">956</b>
               <span>contribuciones<br>en el último año en GitHub</span>
             </div>
             <div class="stat">
-              <b>173</b>
+              <b data-count="173">173</b>
               <span>días activos<br>en el último año</span>
             </div>
           </div>
+          <script>
+            /* Evita el parpadeo de las cifras antes de que cuenten (solo si hay movimiento permitido). */
+            (function () {
+              try {
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                document.querySelectorAll(".stat b[data-count]").forEach(function (el) { el.textContent = "0"; });
+              } catch (e) {}
+            })();
+          </script>
           <div class="graph-wrap hero-in" style="--d:.48s">
-            <img src="assets/img/github-graph.png" width="1440" height="188" alt="Gráfica de contribuciones de GitHub de inericont en el último año, en rosa sobre negro.">
+            <div class="graph-stage">
+              <img src="assets/img/github-graph.png" width="1440" height="188" alt="Gráfica de contribuciones de GitHub de inericont en el último año, en rosa sobre negro.">
+              <img class="graph-lit" src="assets/img/github-graph.png" width="1440" height="188" alt="" aria-hidden="true">
+            </div>
             <p>github.com/inericont</p>
           </div>
         </div>
         <div class="portrait hero-in" style="--d:.2s">
+          <div class="tilt">
           <picture>
             <source media="(max-width: 900px)" type="image/webp" srcset="assets/img/sobre-mi-hero-mobile.webp">
             <source media="(max-width: 900px)" type="image/png" srcset="assets/img/sobre-mi-hero-mobile.png">
@@ -87,6 +102,7 @@
               height="1489"
               alt="Retrato en blanco y negro de Ineri Contreras, de brazos cruzados, con el título Sobre mí y notas a mano: ingeniera de software, Mobile Development en black_sheep®, React Native, UI/UX, Francés A2, siempre en aprendizaje y también hago arte.">
           </picture>
+          </div>
         </div>
       </section>
 
@@ -109,7 +125,7 @@
           </div>
           <div class="reveal">
             <p class="sec-label" style="margin-top:0">Stack</p>
-            <ul class="chips">
+            <ul class="chips stagger">
               <li>React Native</li>
               <li>TypeScript</li>
               <li>Expo</li>
@@ -158,7 +174,7 @@
                 Estas son algunas de las vistas en las que he participado:
               </p>
             </div>
-            <ul class="features">
+            <ul class="features stagger">
               <li><strong>Inicio.</strong> Acceso a los módulos.</li>
               <li><strong>Catálogo de artículos.</strong> Consulta de artículos y búsqueda por código.</li>
               <li><strong>Analíticas.</strong> Seguimiento de indicadores de venta.</li>
