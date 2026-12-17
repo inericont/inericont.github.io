@@ -1359,3 +1359,78 @@ html, body { overflow-x: hidden; }
   .graph-stage .graph-lit { display: none !important; }
   .graph-stage img { filter: none !important; }
 }
+
+/* ---------- v13 íconos (vista previa) ---------- */
+.sec-label.has-ico {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-ico {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--pink);
+  overflow: visible;
+}
+.btn .btn-ico { flex: none; }
+.btn > .btn-ico { position: relative; z-index: 2; }
+.chips li.has-ico {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 10px;
+}
+.chip-ico {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--pink);
+}
+@media (max-width: 640px) {
+  .sec-ico { width: 16px; height: 16px; }
+  .sec-label.has-ico { gap: 7px; }
+}
+
+.btn .btn-ico { fill: none; stroke: currentColor; }
+
+/* Celular: chips un poco más compactos para que no quede un chip solo en otra fila */
+@media (max-width: 640px) {
+  .chips { gap: 6px; }
+  .chips li.has-ico { gap: 5px; padding-left: 9px; padding-right: 9px; }
+  .chip-ico { width: 13px; height: 13px; }
+}
+
+/* ---------- v13 íconos 3D (vista previa) ---------- */
+.sec-ico3d {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  object-fit: contain;
+  /* margen negativo: el ícono sobresale sin cambiar la altura de la etiqueta */
+  margin: -7px 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+.btn .btn-ico3d {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  margin: -5px 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+/* Botones rosas rellenos: disco oscuro detrás del ícono para que resalte */
+.btn-solid .btn-ico3d {
+  box-sizing: content-box;
+  padding: 4px;
+  margin: -9px -2px -9px -6px;
+  border-radius: 50%;
+  background: #0c0a0c;
+  box-shadow: 0 0 0 1px rgba(12, 10, 12, 0.35), 0 2px 5px rgba(12, 10, 12, 0.35);
+  filter: none;
+}
+@media (max-width: 640px) {
+  .sec-ico3d { width: 28px; height: 28px; margin: -6px 0; }
+}
