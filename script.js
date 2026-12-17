@@ -208,7 +208,6 @@ document.documentElement.classList.add("js");
     const next = t === "dark" ? "claro" : "oscuro";
     if (btn) {
       btn.setAttribute("aria-label", "Cambiar a modo " + next);
-      btn.setAttribute("title", "Cambiar a modo " + next);
       btn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
     }
     if (metaColor) metaColor.setAttribute("content", t === "light" ? "#fafafa" : "#0c0a0c");
@@ -332,6 +331,64 @@ document.documentElement.classList.add("js");
       btn.classList.remove("is-hovering");
       mx = 0; my = 0;
       if (!raf) raf = requestAnimationFrame(paint);
+    });
+  });
+})();
+
+/* ---------- v16: barra inferior + sección activa al hacer scroll ---------- */
+(function () {
+  const tabs = Array.from(document.querySelectorAll(".tabbar .tab"));
+  if (!tabs.length) return;
+  const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const items = tabs
+    .map((tab) => ({ tab, sec: document.getElementById(tab.dataset.section) }))
+    .filter((x) => x.sec);
+  let active = null;
+
+  const setActive = (id) => {
+    if (active === id) return;
+    active = id;
+    items.forEach(({ tab, sec }) => {
+      const on = sec.id === id;
+      tab.classList.toggle("is-active", on);
+      if (on) tab.setAttribute("aria-current", "true");
+      else tab.removeAttribute("aria-current");
+    });
+  };
+
+  const update = () => {
+    const doc = document.documentElement;
+    const y = window.scrollY;
+    const vh = window.innerHeight;
+    /* Al final de la página siempre gana la última sección */
+    if (y + vh >= doc.scrollHeight - 2) { setActive(items[items.length - 1].sec.id); return; }
+    const line = y + vh * 0.4;
+    let current = null;
+    for (const { sec } of items) {
+      if (sec.getBoundingClientRect().top + y <= line) current = sec.id;
+    }
+    setActive(current);
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  window.addEventListener("load", onScroll);
+  update();
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", (e) => {
+      const sec = document.getElementById(tab.dataset.section);
+      if (!sec || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      sec.scrollIntoView({ behavior: reduceMQ.matches ? "auto" : "smooth", block: "start" });
+      try { history.replaceState(null, "", "#" + sec.id); } catch (err) {}
+      setActive(sec.id);
     });
   });
 })();

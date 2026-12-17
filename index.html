@@ -44,14 +44,7 @@
         Ineri Contreras
       </a>
       <div class="nav-right">
-      <ul class="nav-links" id="menu">
-        <li><a href="#sobre-mi"><span class="roll" data-text="Sobre mí"><span>Sobre mí</span></span></a></li>
-        <li><a href="#experiencia"><span class="roll" data-text="Experiencia"><span>Experiencia</span></span></a></li>
-        <li><a href="#proyecto"><span class="roll" data-text="KRAKEN WMS"><span>KRAKEN WMS</span></span></a></li>
-        <li><a href="#educacion"><span class="roll" data-text="Educación"><span>Educación</span></span></a></li>
-        <li><a href="#contacto"><span class="roll" data-text="Contacto"><span>Contacto</span></span></a></li>
-      </ul>
-      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Cambiar a modo claro">
         <svg class="theme-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle class="sun-core" cx="12" cy="12" r="4.2"/>
           <g class="sun-rays">
@@ -60,12 +53,19 @@
           <path class="moon" d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/>
         </svg>
       </button>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
-        <span></span>
-      </button>
       </div>
     </div>
   </header>
+
+  <nav class="tabbar" id="tabbar" aria-label="Secciones">
+    <ul class="tabbar-list">
+      <li><a class="tab" href="#sobre-mi" data-section="sobre-mi" aria-label="Sobre mí""><img src="assets/img/icons-3d/sobre-mi.webp" width="36" height="36" alt="" aria-hidden="true" decoding="async"><span class="tab-tip" aria-hidden="true">Sobre mí</span></a></li>
+      <li><a class="tab" href="#experiencia" data-section="experiencia" aria-label="Experiencia""><img src="assets/img/icons-3d/experiencia.webp" width="36" height="36" alt="" aria-hidden="true" decoding="async"><span class="tab-tip" aria-hidden="true">Experiencia</span></a></li>
+      <li><a class="tab" href="#proyecto" data-section="proyecto" aria-label="KRAKEN WMS""><img src="assets/img/icons-3d/proyecto.webp" width="36" height="36" alt="" aria-hidden="true" decoding="async"><span class="tab-tip" aria-hidden="true">KRAKEN WMS</span></a></li>
+      <li><a class="tab" href="#educacion" data-section="educacion" aria-label="Educación""><img src="assets/img/icons-3d/formacion.webp" width="36" height="36" alt="" aria-hidden="true" decoding="async"><span class="tab-tip" aria-hidden="true">Educación</span></a></li>
+      <li><a class="tab" href="#contacto" data-section="contacto" aria-label="Contacto""><img src="assets/img/icons-3d/correo.webp" width="36" height="36" alt="" aria-hidden="true" decoding="async"><span class="tab-tip" aria-hidden="true">Contacto</span></a></li>
+    </ul>
+  </nav>
 
   <main id="contenido">
     <div class="wrap">
