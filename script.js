@@ -192,3 +192,146 @@ document.documentElement.classList.add("js");
     reduceMQ.addEventListener && reduceMQ.addEventListener("change", () => { if (reduceMQ.matches) reset(); });
   }
 })();
+
+/* ---------- v15: tema claro/oscuro ---------- */
+(function () {
+  const root = document.documentElement;
+  const btn = document.getElementById("theme-toggle");
+  const ico = btn && btn.querySelector(".theme-ico");
+  const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const metaColor = document.querySelector('meta[name="theme-color"]');
+  const current = () => (root.getAttribute("data-theme") === "light" ? "light" : "dark");
+  let turns = 0;
+
+  const sync = () => {
+    const t = current();
+    const next = t === "dark" ? "claro" : "oscuro";
+    if (btn) {
+      btn.setAttribute("aria-label", "Cambiar a modo " + next);
+      btn.setAttribute("title", "Cambiar a modo " + next);
+      btn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
+    }
+    if (metaColor) metaColor.setAttribute("content", t === "light" ? "#fafafa" : "#0c0a0c");
+  };
+  const apply = (t) => {
+    root.setAttribute("data-theme", t);
+    sync();
+  };
+  const spin = () => {
+    if (!ico || reduceMQ.matches) return;
+    turns += 1;
+    ico.style.rotate = turns * 180 + "deg";
+  };
+  sync();
+
+  /* Si no hay preferencia guardada, sigue al sistema en vivo */
+  const sysMQ = window.matchMedia("(prefers-color-scheme: light)");
+  const onSys = () => {
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    if (saved !== "light" && saved !== "dark") apply(sysMQ.matches ? "light" : "dark");
+  };
+  sysMQ.addEventListener && sysMQ.addEventListener("change", onSys);
+
+  if (!btn) return;
+  if (window.matchMedia("(hover: hover)").matches) btn.addEventListener("pointerenter", spin);
+
+  btn.addEventListener("click", (e) => {
+    const next = current() === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", next); } catch (err) {}
+    spin();
+    if (reduceMQ.matches) { apply(next); return; }
+    if (document.startViewTransition) {
+      const r = btn.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const vt = document.startViewTransition(() => apply(next));
+      vt.ready.then(() => {
+        root.animate(
+          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + rad + "px at " + x + "px " + y + "px)"] },
+          { duration: 800, easing: "cubic-bezier(0.7, 0, 0.13, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      }).catch(() => {});
+    } else {
+      root.classList.add("theme-fade");
+      apply(next);
+      setTimeout(() => root.classList.remove("theme-fade"), 500);
+    }
+  });
+})();
+
+/* ---------- v15: texto por líneas, divisores e imán ---------- */
+(function () {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const hasIO = "IntersectionObserver" in window;
+
+  /* Hero: entra en cuanto las fuentes están listas (máx. 1.2 s) */
+  const heroMasks = document.querySelectorAll(".mask-hero");
+  const showHero = () => heroMasks.forEach((el) => el.classList.add("is-in"));
+  if (reduce) showHero();
+  else {
+    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1200))]).then(() => requestAnimationFrame(showHero));
+  }
+
+  /* Encabezados y divisores al hacer scroll */
+  const masks = document.querySelectorAll(".mask:not(.mask-hero)");
+  const rules = document.querySelectorAll("main section:not(#inicio), .footer");
+  rules.forEach((el) => el.classList.add("rule"));
+  if (reduce || !hasIO) {
+    masks.forEach((el) => el.classList.add("is-in"));
+    rules.forEach((el) => el.classList.add("is-drawn"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add(entry.target.classList.contains("rule") ? "is-drawn" : "is-in");
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.01, rootMargin: "0px 0px -4% 0px" });
+    masks.forEach((el) => io.observe(el));
+    rules.forEach((el) => io.observe(el));
+  }
+
+  /* Botones de solo ícono: el relleno entra desde el lado por donde llega el cursor; imán sutil */
+  const btns = document.querySelectorAll(".btn-icon");
+  const side = (btn, e) => {
+    const r = btn.getBoundingClientRect();
+    return e.clientY < r.top + r.height / 2 ? "-100%" : "100%";
+  };
+  btns.forEach((btn) => {
+    btn.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      btn.classList.add("is-prep");
+      btn.classList.remove("is-hovering");
+      btn.style.setProperty("--from", side(btn, e));
+      btn.offsetWidth; /* fija la posición de inicio sin animar */
+      btn.classList.remove("is-prep");
+      btn.classList.add("is-hovering");
+    });
+    let raf = 0;
+    let mx = 0, my = 0;
+    const paint = () => {
+      raf = 0;
+      btn.style.setProperty("--mx", mx.toFixed(2) + "px");
+      btn.style.setProperty("--my", my.toFixed(2) + "px");
+      btn.style.setProperty("--ix", (mx * 0.6).toFixed(2) + "px");
+      btn.style.setProperty("--iy", (my * 0.6).toFixed(2) + "px");
+    };
+    btn.addEventListener("pointermove", (e) => {
+      if (reduce || !fine.matches || e.pointerType !== "mouse") return;
+      const r = btn.getBoundingClientRect();
+      mx = (e.clientX - (r.left + r.width / 2)) * 0.32;
+      my = (e.clientY - (r.top + r.height / 2)) * 0.32;
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
+    btn.addEventListener("pointerleave", (e) => {
+      btn.style.setProperty("--from", side(btn, e));
+      btn.classList.remove("is-hovering");
+      mx = 0; my = 0;
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
+  });
+})();

@@ -6,6 +6,19 @@
   <title>Ineri Contreras — Ingeniera de software</title>
   <meta name="description" content="Ingeniera de software en black_sheep®. Equipo de Mobile Development de KRKN, con foco en KRAKEN WMS para iOS y Android.">
   <meta name="theme-color" content="#0c0a0c">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    /* Tema: preferencia guardada; si no hay, la del sistema; por defecto oscuro. Antes del CSS para evitar parpadeo. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
   <meta property="og:title" content="Ineri Contreras — Ingeniera de software">
   <meta property="og:description" content="Ingeniera de software en black_sheep®. Equipo de Mobile Development de KRKN. KRAKEN WMS, iOS y Android.">
   <meta property="og:type" content="website">
@@ -24,22 +37,33 @@
     <div class="nav-inner">
       <a class="brand" href="#inicio">
         <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
-          <rect x="5" y="3" width="17.5" height="26" rx="4.2" stroke="#FF78B4" stroke-width="2"/>
-          <path d="M11.2 12.8 8.6 16l2.6 3.2M16.4 12.8 19 16l-2.6 3.2M14.9 11.8l-2.2 8.4" stroke="#FF78B4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path class="spark" d="M26.4 2.6l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#FF78B4"/>
+          <rect x="5" y="3" width="17.5" height="26" rx="4.2" stroke="currentColor" stroke-width="2"/>
+          <path d="M11.2 12.8 8.6 16l2.6 3.2M16.4 12.8 19 16l-2.6 3.2M14.9 11.8l-2.2 8.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="spark" d="M26.4 2.6l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="currentColor"/>
         </svg>
         Ineri Contreras
       </a>
+      <div class="nav-right">
+      <ul class="nav-links" id="menu">
+        <li><a href="#sobre-mi"><span class="roll" data-text="Sobre mí"><span>Sobre mí</span></span></a></li>
+        <li><a href="#experiencia"><span class="roll" data-text="Experiencia"><span>Experiencia</span></span></a></li>
+        <li><a href="#proyecto"><span class="roll" data-text="KRAKEN WMS"><span>KRAKEN WMS</span></span></a></li>
+        <li><a href="#educacion"><span class="roll" data-text="Educación"><span>Educación</span></span></a></li>
+        <li><a href="#contacto"><span class="roll" data-text="Contacto"><span>Contacto</span></span></a></li>
+      </ul>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
+        <svg class="theme-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle class="sun-core" cx="12" cy="12" r="4.2"/>
+          <g class="sun-rays">
+            <path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.07 5.07l1.7 1.7M17.23 17.23l1.7 1.7M5.07 18.93l1.7-1.7M17.23 6.77l1.7-1.7"/>
+          </g>
+          <path class="moon" d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/>
+        </svg>
+      </button>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
         <span></span>
       </button>
-      <ul class="nav-links" id="menu">
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#experiencia">Experiencia</a></li>
-        <li><a href="#proyecto">KRAKEN WMS</a></li>
-        <li><a href="#educacion">Educación</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
+      </div>
     </div>
   </header>
 
@@ -47,20 +71,18 @@
     <div class="wrap">
       <section class="hero" id="inicio">
         <div>
-          <p class="kicker hero-in">Ingeniera de software</p>
-          <h1 class="hero-in" style="--d:.08s">Ineri Contreras</h1>
+          <p class="kicker mask mask-hero"><span class="line"><span class="line__inner">Ingeniera de software</span></span></p>
+          <h1 class="mask mask-hero"><span class="line"><span class="line__inner" style="--d:.12s">Ineri</span></span> <span class="line"><span class="line__inner" style="--d:.2s">Contreras</span></span></h1>
           <p class="role hero-in" style="--d:.16s">Mobile Development · KRKN · <a href="https://v2.blck-sheep.com" rel="noopener noreferrer" target="_blank">black_sheep®</a></p>
           <p class="lead hero-in" style="--d:.24s">
             Desde febrero de 2026 trabajo en black_sheep®, en el equipo de Mobile Development de KRKN WMS.
           </p>
           <div class="actions hero-in" style="--d:.32s">
-            <a class="btn btn-solid" href="https://github.com/inericont" rel="noopener noreferrer" target="_blank">
-              <img class="btn-ico3d" src="assets/img/icons-3d/github.webp" width="24" height="24" alt="" aria-hidden="true" decoding="async">
-              GitHub
+            <a class="btn btn-solid btn-icon" href="https://github.com/inericont" rel="noopener noreferrer" target="_blank" aria-label="GitHub: github.com/inericont" title="GitHub: github.com/inericont">
+              <img class="btn-ico3d" src="assets/img/icons-3d/github.webp" width="52" height="52" alt="" aria-hidden="true" decoding="async">
             </a>
-            <a class="btn" href="https://www.linkedin.com/in/inericont/" rel="noopener noreferrer" target="_blank">
-              <img class="btn-ico3d" src="assets/img/icons-3d/linkedin.webp" width="24" height="24" alt="" aria-hidden="true" decoding="async">
-              LinkedIn
+            <a class="btn btn-icon" href="https://www.linkedin.com/in/inericont/" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn: linkedin.com/in/inericont" title="LinkedIn: linkedin.com/in/inericont">
+              <img class="btn-ico3d" src="assets/img/icons-3d/linkedin.webp" width="52" height="52" alt="" aria-hidden="true" decoding="async">
             </a>
           </div>
           <div class="stats hero-in" style="--d:.4s">
@@ -84,22 +106,35 @@
           </script>
           <div class="graph-wrap hero-in" style="--d:.48s">
             <div class="graph-stage">
-              <img src="assets/img/github-graph.png" width="1440" height="188" alt="Gráfica de contribuciones de GitHub de inericont en el último año, en rosa sobre negro.">
-              <img class="graph-lit" src="assets/img/github-graph.png" width="1440" height="188" alt="" aria-hidden="true">
+              <img class="for-dark" src="assets/img/github-graph-dark.png" width="1440" height="188" alt="Gráfica de contribuciones de GitHub de inericont en el último año, en tonos rosas.">
+              <img class="graph-lit for-dark" src="assets/img/github-graph-dark.png" width="1440" height="188" alt="" aria-hidden="true">
+              <img class="for-light" src="assets/img/github-graph-light.png" width="1440" height="188" alt="Gráfica de contribuciones de GitHub de inericont en el último año, en tonos rosas." loading="lazy">
+              <img class="graph-lit for-light" src="assets/img/github-graph-light.png" width="1440" height="188" alt="" aria-hidden="true" loading="lazy">
             </div>
             <p>github.com/inericont</p>
           </div>
         </div>
         <div class="portrait hero-in" style="--d:.2s">
           <div class="tilt">
-          <picture>
+          <picture class="for-dark">
             <source media="(max-width: 900px)" type="image/webp" srcset="assets/img/sobre-mi-hero-mobile.webp">
             <source media="(max-width: 900px)" type="image/png" srcset="assets/img/sobre-mi-hero-mobile.png">
             <source type="image/webp" srcset="assets/img/sobre-mi-hero.webp">
             <img
               src="assets/img/sobre-mi-hero.png"
               width="1400"
-              height="1489"
+              height="1450"
+              alt="Retrato en blanco y negro de Ineri Contreras, de brazos cruzados, con el título Sobre mí y notas a mano: ingeniera de software, Mobile Development en black_sheep®, React Native, UI/UX, Francés A2, siempre en aprendizaje y también hago arte.">
+          </picture>
+          <picture class="for-light">
+            <source media="(max-width: 900px)" type="image/webp" srcset="assets/img/sobre-mi-hero-mobile-light.webp">
+            <source media="(max-width: 900px)" type="image/png" srcset="assets/img/sobre-mi-hero-mobile-light.png">
+            <source type="image/webp" srcset="assets/img/sobre-mi-hero-light.webp">
+            <img
+              loading="lazy"
+              src="assets/img/sobre-mi-hero-light.png"
+              width="1400"
+              height="1450"
               alt="Retrato en blanco y negro de Ineri Contreras, de brazos cruzados, con el título Sobre mí y notas a mano: ingeniera de software, Mobile Development en black_sheep®, React Native, UI/UX, Francés A2, siempre en aprendizaje y también hago arte.">
           </picture>
           </div>
@@ -107,11 +142,11 @@
       </section>
 
       <section id="sobre-mi" aria-labelledby="sobre-mi-titulo">
-        <p class="sec-label reveal has-ico"><img class="sec-ico3d" src="assets/img/icons-3d/sobre-mi.webp" width="30" height="30" alt="" aria-hidden="true" decoding="async">01 / Sobre mí</p>
+        <p class="sec-label reveal has-ico sec-ico-only"><img class="sec-ico3d" src="assets/img/icons-3d/sobre-mi.webp" width="48" height="48" alt="" aria-hidden="true" decoding="async"><span class="sr-only">01 / Sobre mí</span></p>
 
         <h2 id="sobre-mi-titulo" class="sr-only">Sobre mí</h2>
 
-        <h2 class="tagline reveal">Desarrollo móvil, con detalle en el producto.</h2>
+        <h2 class="tagline mask"><span class="line"><span class="line__inner">Desarrollo móvil, con detalle en el producto.</span></span></h2>
         <div class="about-grid">
           <div class="prose reveal">
             <p>
@@ -124,7 +159,7 @@
             </p>
           </div>
           <div class="reveal">
-            <p class="sec-label has-ico" style="margin-top:0"><img class="sec-ico3d" src="assets/img/icons-3d/stack.webp" width="30" height="30" alt="" aria-hidden="true" decoding="async">Stack</p>
+            <p class="sec-label has-ico sec-ico-only sec-stack" style="margin-top:0"><img class="sec-ico3d" src="assets/img/icons-3d/stack.webp" width="48" height="48" alt="" aria-hidden="true" decoding="async"><span class="stack-title">Stack</span></p>
             <ul class="chips stagger">
               <li class="has-ico"><svg class="chip-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React Native</li>
               <li class="has-ico"><svg class="chip-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>TypeScript</li>
@@ -139,8 +174,8 @@
       </section>
 
       <section id="experiencia">
-        <p class="sec-label reveal has-ico"><img class="sec-ico3d" src="assets/img/icons-3d/experiencia.webp" width="30" height="30" alt="" aria-hidden="true" decoding="async">02 / Experiencia</p>
-        <h2 class="reveal">Dónde estoy construyendo ahora.</h2>
+        <p class="sec-label reveal has-ico sec-ico-only"><img class="sec-ico3d" src="assets/img/icons-3d/experiencia.webp" width="48" height="48" alt="" aria-hidden="true" decoding="async"><span class="sr-only">02 / Experiencia</span></p>
+        <h2 class="mask"><span class="line"><span class="line__inner">Dónde estoy construyendo ahora.</span></span></h2>
         <article class="job reveal">
           <div class="job-head">
             <h3>Ingeniera de software · <a class="job-org" href="https://v2.blck-sheep.com" rel="noopener noreferrer" target="_blank">black_sheep®</a></h3>
@@ -159,11 +194,11 @@
       </section>
 
       <section id="proyecto">
-        <p class="sec-label reveal has-ico"><img class="sec-ico3d" src="assets/img/icons-3d/proyecto.webp" width="30" height="30" alt="" aria-hidden="true" decoding="async">03 / Proyecto</p>
+        <p class="sec-label reveal has-ico sec-ico-only"><img class="sec-ico3d" src="assets/img/icons-3d/proyecto.webp" width="48" height="48" alt="" aria-hidden="true" decoding="async"><span class="sr-only">03 / Proyecto</span></p>
         <div class="project-head reveal">
           <img class="icon" src="assets/img/kraken-icon.png" width="512" height="454" alt="Icono de KRAKEN WMS, un pulpo morado.">
           <div>
-            <h2 style="margin-bottom:0">KRAKEN WMS</h2>
+            <h2 class="mask" style="margin-bottom:0"><span class="line"><span class="line__inner">KRAKEN WMS</span></span></h2>
             <p class="project-meta">
               <span>App móvil</span>
               <span>iOS y Android</span>
@@ -182,18 +217,15 @@
               <li><strong>Picking de pedidos.</strong> Surtido guiado de folios.</li>
             </ul>
             <div class="actions project-links">
-              <a class="btn btn-solid" href="https://play.google.com/store/apps/details?id=com.fyttsa.app" rel="noopener noreferrer" target="_blank">
-                <img class="btn-ico3d" src="assets/img/icons-3d/google-play.webp" width="24" height="24" alt="" aria-hidden="true" decoding="async">
-                Ver en Google Play
-              </a>
-              <a class="btn" href="https://apps.apple.com/us/app/krkn-wms/id6760733937" rel="noopener noreferrer" target="_blank">
-                <img class="btn-ico3d" src="assets/img/icons-3d/apple.webp" width="24" height="24" alt="" aria-hidden="true" decoding="async">
-                Ver en App Store
-              </a>
-              <a class="btn" href="https://krkn.mx/" rel="noopener noreferrer" target="_blank">
-                <img class="btn-ico3d" src="assets/img/icons-3d/web.webp" width="24" height="24" alt="" aria-hidden="true" decoding="async">
-                Ver versión web
-              </a>
+              <a class="btn btn-solid btn-icon" href="https://play.google.com/store/apps/details?id=com.fyttsa.app" rel="noopener noreferrer" target="_blank" aria-label="Ver KRAKEN WMS en Google Play" title="Ver KRAKEN WMS en Google Play">
+              <img class="btn-ico3d" src="assets/img/icons-3d/google-play.webp" width="52" height="52" alt="" aria-hidden="true" decoding="async">
+            </a>
+              <a class="btn btn-icon" href="https://apps.apple.com/us/app/krkn-wms/id6760733937" rel="noopener noreferrer" target="_blank" aria-label="Ver KRAKEN WMS en App Store" title="Ver KRAKEN WMS en App Store">
+              <img class="btn-ico3d" src="assets/img/icons-3d/apple.webp" width="52" height="52" alt="" aria-hidden="true" decoding="async">
+            </a>
+              <a class="btn btn-icon" href="https://krkn.mx/" rel="noopener noreferrer" target="_blank" aria-label="Ver versión web de KRAKEN: krkn.mx" title="Ver versión web de KRAKEN: krkn.mx">
+              <img class="btn-ico3d" src="assets/img/icons-3d/web.webp" width="52" height="52" alt="" aria-hidden="true" decoding="async">
+            </a>
             </div>
           </div>
         </div>
@@ -299,8 +331,8 @@
       </section>
 
       <section id="educacion">
-        <p class="sec-label reveal has-ico"><img class="sec-ico3d" src="assets/img/icons-3d/formacion.webp" width="30" height="30" alt="" aria-hidden="true" decoding="async">04 / Educación e idiomas</p>
-        <h2 class="reveal">Formación.</h2>
+        <p class="sec-label reveal has-ico sec-ico-only"><img class="sec-ico3d" src="assets/img/icons-3d/formacion.webp" width="48" height="48" alt="" aria-hidden="true" decoding="async"><span class="sr-only">04 / Educación e idiomas</span></p>
+        <h2 class="mask"><span class="line"><span class="line__inner">Formación.</span></span></h2>
         <div class="split reveal">
           <div>
             <article class="edu">
@@ -328,21 +360,18 @@
       </section>
 
       <section class="contact" id="contacto">
-        <p class="sec-label reveal has-ico"><img class="sec-ico3d" src="assets/img/icons-3d/correo.webp" width="30" height="30" alt="" aria-hidden="true" decoding="async">05 / Contacto</p>
-        <h2 class="reveal">Hablemos.</h2>
+        <p class="sec-label reveal has-ico sec-ico-only"><img class="sec-ico3d" src="assets/img/icons-3d/correo.webp" width="48" height="48" alt="" aria-hidden="true" decoding="async"><span class="sr-only">05 / Contacto</span></p>
+        <h2 class="mask"><span class="line"><span class="line__inner">Hablemos.</span></span></h2>
         <div class="actions reveal">
-          <a class="btn btn-solid" href="mailto:inericontrerasp@gmail.com">
-            <img class="btn-ico3d" src="assets/img/icons-3d/correo.webp" width="24" height="24" alt="" aria-hidden="true" decoding="async">
-            inericontrerasp@gmail.com
-          </a>
-          <a class="btn" href="https://github.com/inericont" rel="noopener noreferrer" target="_blank">
-            <img class="btn-ico3d" src="assets/img/icons-3d/github.webp" width="24" height="24" alt="" aria-hidden="true" decoding="async">
-            github.com/inericont
-          </a>
-          <a class="btn" href="https://www.linkedin.com/in/inericont/" rel="noopener noreferrer" target="_blank">
-            <img class="btn-ico3d" src="assets/img/icons-3d/linkedin.webp" width="24" height="24" alt="" aria-hidden="true" decoding="async">
-            linkedin.com/in/inericont
-          </a>
+          <a class="btn btn-solid btn-icon" href="mailto:inericontrerasp@gmail.com" aria-label="Enviar correo a inericontrerasp@gmail.com" title="Enviar correo a inericontrerasp@gmail.com">
+              <img class="btn-ico3d" src="assets/img/icons-3d/correo.webp" width="52" height="52" alt="" aria-hidden="true" decoding="async">
+            </a>
+          <a class="btn btn-icon" href="https://github.com/inericont" rel="noopener noreferrer" target="_blank" aria-label="GitHub: github.com/inericont" title="GitHub: github.com/inericont">
+              <img class="btn-ico3d" src="assets/img/icons-3d/github.webp" width="52" height="52" alt="" aria-hidden="true" decoding="async">
+            </a>
+          <a class="btn btn-icon" href="https://www.linkedin.com/in/inericont/" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn: linkedin.com/in/inericont" title="LinkedIn: linkedin.com/in/inericont">
+              <img class="btn-ico3d" src="assets/img/icons-3d/linkedin.webp" width="52" height="52" alt="" aria-hidden="true" decoding="async">
+            </a>
         </div>
       </section>
     </div>
